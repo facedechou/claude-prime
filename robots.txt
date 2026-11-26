@@ -1,0 +1,14 @@
+# Robots d'entraînement d'intelligence artificielle : accès refusé
+# (opposition à la fouille de textes et de données, art. L. 122-5-3 CPI)
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+# Tous les autres robots (moteurs de recherche) : accès autorisé
+User-agent: *
+Disallow:

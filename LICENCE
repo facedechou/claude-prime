@@ -1,0 +1,44 @@
+Copyright (c) 2026 Compagnie Isabelle SERVAIS
+Tous droits réservés.
+
+Ce dépôt contient le site « Claude Prime » : textes, pages HTML, feuilles
+de style, scripts, code du Worker Cloudflare et fichiers de configuration.
+
+1. Droits réservés
+
+Aucune licence n'est accordée sur ce contenu. Sauf accord écrit préalable
+de Compagnie Isabelle SERVAIS, il est interdit de reproduire, modifier,
+adapter, traduire, distribuer ou exploiter tout ou partie de ce contenu,
+sous quelque forme que ce soit, en dehors des exceptions prévues par le
+Code de la propriété intellectuelle (notamment les courtes citations
+mentionnant l'auteur et la source).
+
+2. Consultation sur GitHub
+
+Le dépôt étant public, les conditions d'utilisation de GitHub permettent à
+ses utilisateurs de le consulter et de le dupliquer (« fork ») au sein de
+GitHub. Ces conditions n'accordent aucun autre droit : une copie ainsi
+obtenue ne peut pas être réutilisée ou publiée en dehors de GitHub.
+
+3. Fouille de textes et de données
+
+Compagnie Isabelle SERVAIS s'oppose, au sens du III de l'article
+L. 122-5-3 du Code de la propriété intellectuelle et de l'article 4 de la
+directive (UE) 2019/790, à toute fouille de textes et de données sur ce
+contenu, y compris pour entraîner des modèles d'intelligence artificielle.
+Cette opposition est également exprimée dans le fichier robots.txt du site.
+
+4. Composants tiers
+
+Les éléments suivants restent soumis à leur propre licence :
+
+- Icône GitHub (« mark-github », projet Octicons) : licence MIT,
+  Copyright (c) GitHub Inc. Le logo GitHub est une marque de GitHub Inc.
+  https://github.com/primer/octicons
+
+Les outils de développement installés par worker/package.json (wrangler et
+ses dépendances) et les actions GitHub utilisées par le workflow ne sont
+pas inclus dans le site publié ; ils restent soumis à leurs licences
+respectives.
+
+Les commentaires publiés par les visiteurs appartiennent à leurs auteurs.
