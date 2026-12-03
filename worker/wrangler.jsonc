@@ -24,7 +24,7 @@
     "DUREE_CONSERVATION_MOIS": "12",
     // Cloudflare Access pour /edition/ (pas des secrets). Vides : l'espace d'édition répond 503.
     // ACCESS_TEAM_DOMAIN : « mon-equipe.cloudflareaccess.com » ; ACCESS_AUD : Application Audience (AUD) Tag.
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "still-moon-158f.cloudflareaccess.com",
+    "ACCESS_AUD": "e2499cd88d541c3d0fd8e79d61a507177ffc49e60909625880632a1ce4c0e635"
   }
 }
