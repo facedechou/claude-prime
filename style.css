@@ -113,3 +113,8 @@ dd p { margin: 0 0 0.5rem; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.tableau { overflow-x: auto; margin: 1rem 0; }
+.tableau:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+caption { text-align: left; font-weight: 700; margin-bottom: 0.5rem; }
+th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
