@@ -2,7 +2,10 @@
 //   GET  /api/outils/{outilId}/commentaires[?avant=curseur]  20 derniers, paginés
 //   POST /api/outils/{outilId}/commentaires                  { "texte": "...", "auteur": "..." }
 //   GET  /api/commentaires/compteurs                         nombre de commentaires par outil
+//   /edition/…                                               espace d'édition protégé (voir edition.js)
 // Toutes les requêtes SQL passent par prepare().bind().
+
+import { edition } from "./edition.js";
 
 const PAR_PAGE = 20;
 const ROUTE = /^\/api\/outils\/([a-z0-9-]{1,64})\/commentaires$/;
@@ -16,11 +19,21 @@ export default {
     const origine = request.headers.get("Origin");
     const cors = enTetesCors(origine, env);
 
+    const chemin = new URL(request.url).pathname;
+    // Espace d'édition : même origine seulement, jamais de CORS
+    if (chemin === "/edition" || chemin.startsWith("/edition/")) {
+      try {
+        return await edition(request, env);
+      } catch (e) {
+        console.error(e);
+        return json({ erreur: "Erreur du serveur." }, 500);
+      }
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
     }
 
-    const chemin = new URL(request.url).pathname;
     if (chemin === "/api/commentaires/compteurs" && request.method === "GET") {
       try {
         return await compter(env, cors);
@@ -123,10 +136,13 @@ async function ajouter(request, env, outilId, cors) {
 async function purger(env, maintenant) {
   const limite = new Date(maintenant);
   limite.setUTCMonth(limite.getUTCMonth() - Number(env.DUREE_CONSERVATION_MOIS || 12));
-  const { meta } = await env.DB.prepare("DELETE FROM commentaires WHERE cree_le < ?1")
-    .bind(limite.getTime())
-    .run();
-  console.log(`Purge : ${meta.changes} commentaire(s) antérieur(s) au ${limite.toISOString()} supprimé(s).`);
+  const [commentaires, journal] = await env.DB.batch([
+    env.DB.prepare("DELETE FROM commentaires WHERE cree_le < ?1").bind(limite.getTime()),
+    env.DB.prepare("DELETE FROM journal_edition WHERE fait_le < ?1").bind(limite.getTime()),
+  ]);
+  console.log(
+    `Purge au ${limite.toISOString()} : ${commentaires.meta.changes} commentaire(s), ${journal.meta.changes} ligne(s) de journal supprimé(s).`
+  );
 }
 
 function formater(l) {

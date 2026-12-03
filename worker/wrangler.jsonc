@@ -21,6 +21,10 @@
 
   "vars": {
     "ORIGINES_AUTORISEES": "https://claude-prime-2kr.pages.dev,https://facedechou.github.io",
-    "DUREE_CONSERVATION_MOIS": "12"
+    "DUREE_CONSERVATION_MOIS": "12",
+    // Cloudflare Access pour /edition/ (pas des secrets). Vides : l'espace d'édition répond 503.
+    // ACCESS_TEAM_DOMAIN : « mon-equipe.cloudflareaccess.com » ; ACCESS_AUD : Application Audience (AUD) Tag.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
   }
 }

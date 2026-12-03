@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "pretest": "wrangler d1 migrations apply projet-db --local",
+    "test": "node --test test/edition.test.mjs"
   },
   "devDependencies": {
     "wrangler": "4.157.0"
